@@ -19,6 +19,33 @@ val pustaZmienna = mutableListOf<Int>()   // typ trzeba podać, bo nie ma z czeg
 - `List` nie ma metod `add` ani `set`. Do modyfikacji służy `MutableList`. To odpowiednik rozróżnienia `&Vec` / `&mut Vec`, tylko zapisany w typie.
 - `val` znaczy, że zmiennej nie można przypisać ponownie. Nie mówi nic o zawartości: `val x = mutableListOf(1)` pozwala na `x.add(2)`.
 
+## Zapis typu: `List<Int>`
+
+W Kotlinie nie ma jednego typu "number" jak w TypeScripcie. Typ listy liczb zależy od rodzaju liczb:
+
+| Typ | Co trzyma | Literał |
+|---|---|---|
+| `List<Int>` | liczby całkowite 32-bit | `1` |
+| `List<Long>` | liczby całkowite 64-bit | `1L` |
+| `List<Double>` | liczby zmiennoprzecinkowe | `1.0` |
+
+Typ pisze się po dwukropku, za nazwą:
+
+```kotlin
+val liczby: List<Int> = listOf(3, 4, 5)       // zmienna z jawnym typem
+val pusta: List<Int> = emptyList()            // tu typ jest potrzebny
+
+fun suma(liczby: List<Int>): Int {            // parametr i typ zwracany
+    return liczby.sum()
+}
+```
+
+Przy zmiennych z wartością typ można pominąć, kompilator go wywnioskuje. Przy parametrach funkcji jest obowiązkowy.
+
+Istnieje też typ `Number`, wspólny przodek `Int`, `Long` i `Double`, ale `List<Number>` prawie się nie używa: na `Number` nie działa `+` ani porównywanie, trzeba najpierw zamienić na konkretny typ (`.toInt()`, `.toDouble()`).
+
+Typy nie mieszają się same. `val x: Long = 5` działa, bo literał dopasowuje się do typu, ale `val a: Int = 5; val b: Long = a` to błąd; trzeba napisać `a.toLong()`.
+
 ## Tablica: gdy liczy się wydajność albo stały rozmiar
 
 ```kotlin
@@ -63,6 +90,29 @@ Zamiana linii tekstu na liczby:
 ```kotlin
 val linie = listOf("10", "20", "30")
 val liczby = linie.map { it.toInt() }   // [10, 20, 30]
+```
+
+## Składnia pętli `for`
+
+Nawiasy są obowiązkowe, inaczej niż w Ruście:
+
+```kotlin
+for (x in liczby) {        // dobrze
+    println(x)
+}
+
+// for x in liczby { }     // błąd kompilacji
+```
+
+To samo dotyczy `if (...)`, `while (...)` i `when (...)`.
+
+Zakresy liczb:
+
+```kotlin
+for (i in 0..4) { }            // 0, 1, 2, 3, 4
+for (i in 0..<5) { }           // 0, 1, 2, 3, 4 (bez górnej granicy)
+for (i in liczby.indices) { }  // indeksy listy
+for (i in 10 downTo 0 step 2) { }
 ```
 
 ## Pułapka: `Int` kontra `Long`
