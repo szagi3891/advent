@@ -1,0 +1,33 @@
+version: '3'
+
+tasks:
+  run:
+    desc: "Uruchom projekt"
+    cmd: ./gradlew run
+
+  test:
+    desc: "testy"
+    cmds:
+      - ./gradlew test
+
+  kotlin-metrics:disable:
+    desc: "Wyłącz globalnie zbieranie metryk wtyczki Kotlina (~/.gradle/gradle.properties)"
+    vars:
+      PROPS: '{{.HOME}}/.gradle/gradle.properties'
+      LINE: 'kotlin.internal.collectFUSMetrics=false'
+    status:
+      - grep -qxF '{{.LINE}}' '{{.PROPS}}'
+    cmds:
+      - mkdir -p '{{.HOME}}/.gradle'
+      - printf '\n%s\n' '{{.LINE}}' >> '{{.PROPS}}'
+
+  kotlin-metrics:clean:
+    desc: "Usuń zebrane dotąd metryki wtyczki Kotlina (~/.gradle/kotlin-profile)"
+    vars:
+      PROFILE_DIR: '{{.HOME}}/.gradle/kotlin-profile'
+    status:
+      - test ! -d '{{.PROFILE_DIR}}'
+    cmds:
+      - rm -rf '{{.PROFILE_DIR}}'
+
+
