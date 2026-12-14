@@ -1,0 +1,10 @@
+{
+  "java.test.config": {
+    "name": "junit5",
+    "vmArgs": ["-Didea.is.junit5=true"],
+    "classPaths": [
+      "/Users/grzegorz/.vscode/extensions/jetbrains.kotlin-server-0.0.162-darwin-arm64/server/plugins/junit/lib/intellij.junit.v5.rt.jar"
+    ]
+  },
+  "java.test.defaultConfig": "junit5"
+}

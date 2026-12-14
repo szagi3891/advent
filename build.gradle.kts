@@ -21,5 +21,10 @@ application {
 
 tasks.test {
     useJUnitPlatform()
+    testLogging {
+        // events("passed", "failed", "skipped")
+        events("failed") //gdy test nie przechodzi, to loguj wszystko
+        showStandardStreams = true
+    }
 }
 
