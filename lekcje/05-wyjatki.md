@@ -33,6 +33,26 @@ TODO("część 2")                          // rzuca NotImplementedError, przyda
 
 W AoC `error("...")` to najwygodniejszy sposób na gałąź "to się nie powinno zdarzyć", np. w `else` przy parsowaniu.
 
+## Pobranie elementu "albo rzuć błąd"
+
+Operator `?:` (Elvis) znaczy: "jeśli po lewej jest `null`, weź to, co po prawej". Po prawej może stać `error(...)` albo `throw`.
+
+```kotlin
+// lista: element spod indeksu
+val znak = data.getOrNull(pointer) ?: error("Indeks $pointer poza taśmą (rozmiar ${data.size})")
+val znak2 = data.getOrElse(pointer) { error("Indeks $it poza taśmą") }
+
+// mapa: wartość spod klucza
+val ile = mapa[klucz] ?: error("Brak klucza $klucz")
+
+// wyszukiwanie
+val pierwsza = liczby.firstOrNull { it > 100 } ?: error("Nie ma liczby większej od 100")
+```
+
+Samo `data[pointer]` też rzuca wyjątek przy złym indeksie (`IndexOutOfBoundsException`), tylko z ogólnym komunikatem. Wariant z `getOrNull` opłaca się wtedy, gdy chcesz własny, konkretny komunikat.
+
+Różnica między listą a mapą: `lista[i]` rzuca wyjątek, a `mapa[k]` zwraca `null`.
+
 ## `throw` jest wyrażeniem
 
 Można go użyć tam, gdzie oczekiwana jest wartość:

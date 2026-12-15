@@ -92,6 +92,20 @@ val linie = listOf("10", "20", "30")
 val liczby = linie.map { it.toInt() }   // [10, 20, 30]
 ```
 
+## Indeks poza zakresem: wyjątek, nie `null`
+
+`lista[i]` ma typ elementu (`Int`, `Char`), a nie typ z `null`. Kompilator nie sprawdza indeksów; przy złym indeksie program rzuca `IndexOutOfBoundsException` w czasie działania.
+
+| Zapis | Typ wyniku | Gdy elementu nie ma |
+|---|---|---|
+| `lista[i]` | `T` | wyjątek |
+| `lista.getOrNull(i)` | `T?` | `null` |
+| `lista.getOrElse(i) { ... }` | `T` | wynik lambdy |
+| `mapa[klucz]` | `V?` | `null` |
+| `mapa.getValue(klucz)` | `V` | wyjątek |
+
+W Ruście odpowiada temu `v[i]` (panika) kontra `v.get(i)` (`Option`).
+
 ## Składnia pętli `for`
 
 Nawiasy są obowiązkowe, inaczej niż w Ruście:
