@@ -108,8 +108,7 @@ class Matrix private constructor(val content: List<List<Boolean>>) {
     
     fun counter(): Int {
        
-        var counter = 0
-        val gen: Sequence<Square> = sequence {
+        val gen: Sequence<Boolean> = sequence {
             for (point in pointsLeftTop()) {
                 println("point left top = $point")
                 
@@ -119,16 +118,24 @@ class Matrix private constructor(val content: List<List<Boolean>>) {
                     
                     when (value) {
                         null -> error("to nie powinno wystąpić")
-                        false -> {}
+                        false -> {
+                            yield(false)
+                        }
                         true -> {
-                            counter += 1
+                            yield(true)
                         }
                     }
                 }
             }            
         }
         
-        for (_ in gen) {}
+        var counter = 0
+
+        for (value in gen) {
+            if (value) {
+                counter += 1
+            }
+        }
         
         return counter
     }
