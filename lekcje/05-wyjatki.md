@@ -115,3 +115,39 @@ fun `pusta lista rzuca wyjatek`() {
     }
 }
 ```
+
+## `catch` zawsze z parametrem; `try` jako wyrażenie
+
+W Kotlinie nie ma gołego `catch { }`. Trzeba podać nazwę i typ łapanego wyjątku:
+
+```kotlin
+try {
+    return content[point.y][point.x]
+} catch (e: IndexOutOfBoundsException) {
+    return null
+}
+```
+
+`try` jest wyrażeniem, więc `return` można napisać raz:
+
+```kotlin
+fun getValue(point: Point): Boolean? =
+    try {
+        content[point.y][point.x]
+    } catch (e: IndexOutOfBoundsException) {
+        null
+    }
+```
+
+Łap możliwie wąski typ. `catch (e: Exception)` złapie też błędy, których się nie spodziewasz, i je ukryje.
+
+### Bez wyjątków: `getOrNull`
+
+Gdy brak elementu jest normalną sytuacją (punkt poza siatką), lepiej w ogóle nie rzucać wyjątku:
+
+```kotlin
+fun getValue(point: Point): Boolean? =
+    content.getOrNull(point.y)?.getOrNull(point.x)
+```
+
+`?.` wywołuje drugie `getOrNull` tylko wtedy, gdy wiersz istnieje; w przeciwnym razie całość daje `null`. Ujemne indeksy też dają `null`.

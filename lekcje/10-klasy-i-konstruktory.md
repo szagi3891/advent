@@ -77,6 +77,29 @@ Parametry konstruktora pomocniczego nie mogą mieć `val` ani `var`. Stąd błą
 
 W praktyce konstruktory pomocnicze są rzadkie, bo wartości domyślne parametrów załatwiają większość przypadków.
 
+## Prywatny konstruktor i funkcja tworząca
+
+Modyfikator konstruktora głównego stoi w nagłówku, między nazwą klasy a nawiasem. Wtedy słowo `constructor` trzeba napisać jawnie:
+
+```kotlin
+class Matrix private constructor(val content: List<List<Boolean>>) {
+
+    companion object {
+        fun load(path: String): Matrix {
+            val content = load_matrix_tree(path)
+            return Matrix(content)          // wewnątrz klasy konstruktor jest dostępny
+        }
+    }
+}
+
+val m = Matrix.load("/Day3/sample.txt")     // jedyny sposób utworzenia z zewnątrz
+// Matrix(listOf())                         // błąd: konstruktor jest prywatny
+```
+
+Po co: gdy obiekt ma powstawać tylko w kontrolowany sposób (z pliku, po walidacji), a bezpośrednie podanie danych ma być niemożliwe.
+
+Bez modyfikatora słowo `constructor` się pomija: `class Matrix(val content: ...)` to skrót od `class Matrix constructor(val content: ...)`.
+
 ## `class` kontra `data class`
 
 | | `class` | `data class` |

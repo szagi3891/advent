@@ -69,16 +69,6 @@ class Day1 {
     }
 }
 
-fun load_data(path: String): List<Int> {
-    val tekst = object {}.javaClass.getResource(path)
-        ?.readText()
-        ?: error("Brak pliku /Day1/step1_sample.txt")
-
-    val liczby: List<Int> = tekst.trimEnd().lines().map { it.toInt() }
-    
-    return liczby
-}
-
 fun mul_list(input: List<Int>): Int {
     var result = 1
     
