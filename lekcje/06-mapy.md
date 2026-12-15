@@ -87,6 +87,41 @@ m.entries.sortedByDescending { it.value }   // wpisy posortowane po wartości
 
 Wpis ma pola `.key` i `.value`.
 
+## Mapowanie wpisów i iteratory
+
+`map` działa bezpośrednio na mapie; nie trzeba jej najpierw zamieniać na listę ani iterator. Lambda dostaje wpis, który można od razu rozbić na klucz i wartość:
+
+```kotlin
+val wynik = m.map { (klucz, wartosc) -> "$klucz=$wartosc" }     // List<String>
+```
+
+Gdy potrzebne są same pary:
+
+```kotlin
+m.toList()                 // List<Pair<K, V>>, pola .first i .second
+m.entries                  // Set wpisów, pola .key i .value
+```
+
+Operacje `map`, `filter`, `sortedBy` wykonują się od razu i każda tworzy nową listę. To odwrotnie niż iteratory w Ruście, które są leniwe. Leniwy odpowiednik w Kotlinie to sekwencja:
+
+```kotlin
+m.asSequence()                         // Sequence wpisów, nic jeszcze nie liczy
+    .filter { (_, v) -> v > 1 }
+    .map { (k, v) -> k to v * 2 }
+    .toList()                          // dopiero tu wykonuje się całość
+```
+
+Sekwencje opłacają się przy dużych danych i długich łańcuchach albo gdy wynik ma być przerwany wcześnie (`first`, `take`). Przy małych mapach zwykłe `map` jest prostsze i równie szybkie.
+
+Surowy iterator też istnieje (`m.iterator()`, z `hasNext()` i `next()`), ale używa się go rzadko, głównie do usuwania elementów w trakcie przechodzenia.
+
+Wynik z powrotem do mapy:
+
+```kotlin
+m.map { (k, v) -> k to v * 2 }.toMap()          // lista par -> mapa
+m.mapValues { (_, v) -> v * 2 }                 // krócej, gdy zmieniają się tylko wartości
+```
+
 ## Budowanie mapy z listy
 
 ```kotlin
