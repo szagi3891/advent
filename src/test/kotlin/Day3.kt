@@ -64,62 +64,88 @@ class Matrix private constructor(val content: List<List<Boolean>>) {
         }
     }
     
-    
-    fun pointsLeftTop(): Sequence<Point> = sequence {        
+    fun pointsLeftTop2(): Sequence<Point> = sequence {        
         for (x in 0..<width) {
-            yield(Point(x, 0))
-        }
-        
-        for (y in 0..<height) {
-            if (y == 0) {
-                //ignore
-            } else {
-                yield(Point(0, y))
+            for (y in 0..<height) {
+                yield(Point(x, y))
             }
         }
     }
-    
-    fun rectanglesOnDiagonal(startPoint: Point): Sequence<Rect> = sequence {
-        var allPoints = mutableListOf<Point>()
-        
-        for (offset in offset(0)) {
-            val newPoint = startPoint.nextPoint(offset)
-            val isSet = getFromPoint(newPoint)
+
+    fun rectanglesOnDiagonal2(leftTop: Point): Sequence<Rect> = sequence {        
+        for (offset in offset(1)) {
+            val rightBottom = leftTop.nextPoint(offset)
+            val isSet = getFromPoint(rightBottom)
             
             when (isSet) {
                 false -> {}
                 true -> {
-                    allPoints.add(newPoint)
+                    yield(Rect(leftTop, rightBottom))
                 }
                 null -> {
                     break
                 }
             }
         }
-        
-        val pary = allPoints.flatMapIndexed { i, a ->
-            allPoints.drop(i + 1).map { b -> a to b }
-        }
-        
-        for ([leftTop, rightBottom] in pary) {
-            yield(Rect(leftTop, rightBottom))
-        }
     }
+
+    // fun pointsLeftTop(): Sequence<Point> = sequence {        
+    //     for (x in 0..<width) {
+    //         yield(Point(x, 0))
+    //     }
+        
+    //     for (y in 0..<height) {
+    //         if (y == 0) {
+    //             //ignore
+    //         } else {
+    //             yield(Point(0, y))
+    //         }
+    //     }
+    // }
+    
+    // fun rectanglesOnDiagonal(startPoint: Point): Sequence<Rect> = sequence {
+    //     var allPoints = mutableListOf<Point>()
+        
+    //     for (offset in offset(0)) {
+    //         val newPoint = startPoint.nextPoint(offset)
+    //         val isSet = getFromPoint(newPoint)
+            
+    //         when (isSet) {
+    //             false -> {}
+    //             true -> {
+    //                 allPoints.add(newPoint)
+    //             }
+    //             null -> {
+    //                 break
+    //             }
+    //         }
+    //     }
+        
+    //     val pary = allPoints.flatMapIndexed { i, a ->
+    //         allPoints.drop(i + 1).map { b -> a to b }
+    //     }
+        
+    //     for ([leftTop, rightBottom] in pary) {
+    //         yield(Rect(leftTop, rightBottom))
+    //     }
+    // }
     
     fun counter(): Int {
        
         val gen: Sequence<Boolean> = sequence {
-            for (point in pointsLeftTop()) {
+            
+            for (point in pointsLeftTop2()) {
                 println("point left top = $point")
                 
-                for (rect in rectanglesOnDiagonal(point)) {
+                for (rect in rectanglesOnDiagonal2(point)) {
+                // for (rect in rectanglesOnDiagonal(point)) {
 
                     val value = getValue(rect)
                     
                     when (value) {
                         null -> error("to nie powinno wystąpić")
                         false -> {
-                            yield(false)
+                            // yield(false)
                         }
                         true -> {
                             yield(true)
@@ -190,7 +216,7 @@ class MatrixTest {
     fun test_iteracji() {
         val matrix = Matrix.fake(3)
         
-        val list = matrix.pointsLeftTop().toList()
+        val list = matrix.pointsLeftTop2().toList()
         println("list = $list")
         // for (point in matrix.pointsLeftTop()) {
             
